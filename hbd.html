@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Happy Birthday My Bond 💖</title>
+
+  <!-- Google font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700;900&display=swap" rel="stylesheet">
+
+  <style>
+    /* ========== Reset & Base ========== */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      font-family: "Poppins", sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #f07fe3, #83eaee, #ec5fa4);
+      overflow-x: hidden;
+      color: #3d004d;
+      text-align: center;
+      padding: 0;
+    }
+
+    /* ========== Background ========== */
+    .color-splash {
+      position: absolute;
+      width: 60vmax;
+      height: 60vmax;
+      border-radius: 50%;
+      opacity: 0.6;
+      z-index: -3;
+      animation: colorShift 18s ease-in-out infinite alternate;
+    }
+    @keyframes colorShift {
+      0% { transform: translate(0,0) scale(1); }
+      50% { transform: translate(10%, -10%) scale(1.08); }
+      100% { transform: translate(-10%, 10%) scale(0.96); }
+    }
+    #bg-circles {
+  position: absolute;
+  inset: 0;
+  z-index: -4; /* Behind main-box & top-left/bottom-right splashes */
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.bg-circle {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.4;
+  mix-blend-mode: screen;
+  filter: blur(8px);
+  animation: floatCircle linear infinite;
+}
+
+@keyframes floatCircle {
+  0% { transform: translateY(0) translateX(0) scale(1); opacity: 0.3; }
+  50% { transform: translateY(-20px) translateX(10px) scale(1.05); opacity: 0.5; }
+  100% { transform: translateY(0) translateX(0) scale(1); opacity: 0.3; }
+}
+
+
+    /* ========== Popup ========== */
+    .popup {
+      position: fixed;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      transition: opacity 0.6s ease, transform 0.6s ease;
+      z-index: 50;
+    }
+    .popup.hidden { opacity: 0; pointer-events: none; transform: scale(0.9); }
+
+    .popup-card {
+      padding: 30px 40px;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+      border: 2px solid rgba(255, 120, 170, 0.2);
+    }
+    .popup h1 {
+  font-size: clamp(2.5rem, 8vw, 4rem); /* Bigger and responsive */
+  margin-bottom: 12px;
+  font-weight: 900; /* Bold and strong */
+  background: linear-gradient(90deg, #ef09d4fb, #f509f1, #ef0754); /* Soft gradient */
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 2px 2px 12px rgba(255,150,200,0.4); /* Glow effect */
+  animation: bounceText 1.2s ease-in-out infinite alternate; /* Subtle bounce */
+  letter-spacing: -0.02em;
+  text-align: center;
+}
+
+@keyframes bounceText {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+  100% { transform: translateY(0); }
+}
+
+    .popup h2 {
+      font-size: clamp(1.4rem, 4vw, 2rem);
+      font-weight: 700;
+      color: #6b0a47;
+    }
+
+    /* ========== Main Content ========== */
+    .main {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 100vh;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+      padding: 20px;
+    }
+    .main.visible { opacity: 1; transform: translateY(0); }
+
+    .main-box {
+      background: linear-gradient(135deg, #e9a4e1, #a8f4fd, #e3a5f7, #f2a6e4, #84fab0);
+      background-size: 300% 300%;
+      animation: bgMove 10s ease infinite;
+      border-radius: 26px;
+      padding: 30px 20px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: min(95vw, 420px);
+      position: relative;
+    }
+
+    #bg-effects {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: -1;
+}
+
+.floating-shape {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.3;
+  filter: blur(20px);
+  animation: floatShape linear infinite;
+}
+
+@keyframes floatShape {
+  0% { transform: translateY(0) translateX(0) scale(1); }
+  50% { transform: translateY(-25px) translateX(15px) scale(1.1); }
+  100% { transform: translateY(0) translateX(0) scale(1); }
+}
+
+    @keyframes bgMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+
+    /* ========== Photo Frame ========== */
+    .photo-frame {
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      overflow: hidden;
+      margin-bottom: 20px;
+      border: 5px solid transparent;
+      background-clip: padding-box, border-box;
+      background-image: linear-gradient(white, white),
+        linear-gradient(135deg, #ff6ea7, #ff9ee0, #ffa3c2);
+      animation: borderGlow 6s linear infinite;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      position: relative;
+      z-index: 2;
+    }
+    @keyframes borderGlow {
+      0% { background-image: linear-gradient(white, white), linear-gradient(135deg, #ff6ea7, #ff9ee0, #ffa3c2); }
+      50% { background-image: linear-gradient(white, white), linear-gradient(135deg, #ffa3c2, #ff6ea7, #ff9ee0); }
+      100% { background-image: linear-gradient(white, white), linear-gradient(135deg, #ff9ee0, #ffa3c2, #ff6ea7); }
+    }
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    .photo-frame:hover img { transform: scale(1.08); }
+
+    /* ========== Quote Box ========== */
+    .quote-box {
+      background-color: rgba(239, 135, 187, 0.72);
+      backdrop-filter: blur(4px);
+      border-left: 6px solid #ff4fa3;
+      border-radius: 12px;
+      padding: 18px 20px;
+      box-shadow: 0 8px 20px rgba(40,10,40,0.05);
+      color: #3d004d;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      margin-bottom: 18px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      z-index: 3;
+    }
+    .quote-box::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url("bond.jpg");
+      background-size: cover;
+      background-position: center;
+      opacity: 0.22;
+      filter: blur(6px) saturate(.6);
+      z-index: 1;
+    }
+    .quote-box::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(255,255,255,0.45), rgba(255,230,245,0.35));
+      z-index: 2;
+    }
+    .quote-box p {
+      position: relative;
+      z-index: 3;
+      margin: 8px 0;
+      font-weight: 600;
+    }
+
+    /* ========== Button ========== */
+    .youtube-button {
+      background: linear-gradient(135deg, #ff1a8c, #ff66b2);
+      color: white;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(255, 0, 140, 0.15);
+      transition: transform .2s ease;
+      font-size: 0.95rem;
+    }
+    .youtube-button:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 15px 35px rgba(255,0,140,0.2);
+    }
+
+    /* ========== Confetti & Sparkles ========== */
+    .sparkle {
+      position: absolute;
+      font-size: 1.25rem;
+      z-index: 3;
+      opacity: 0.9;
+      animation: sparkle 2.2s ease-in-out infinite;
+    }
+    @keyframes sparkle {
+      0%,100% { transform: scale(.6); opacity: 0; }
+      50% { transform: scale(1.1); opacity: 1; }
+    }
+    .confetti {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      z-index: -1;
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      0% { transform: translateY(-10vh); opacity: 1; }
+      100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+    }
+
+    /* ========== Responsive Adjustments ========== */
+    @media (max-width: 480px) {
+      body { padding: 10px; }
+      .photo-frame { width: 180px; height: 180px; }
+      .quote-box { font-size: 0.9rem; padding: 16px; }
+      .youtube-button { font-size: 0.85rem; padding: 10px 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background elements -->
+  <div class="color-splash top-left"></div>
+  <div class="color-splash bottom-right"></div>
+  <div class="gradient-overlay"></div>
+  <div id="bg-circles"></div> <!-- For extra small floating circles -->
+
+
+  <!-- Popup -->
+  <div class="popup" id="popup">
+    <div class="popup-card">
+      <h1>Happy Birthday</h1>
+      <h2>💖 My Bond 💖</h2>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="main" id="main">
+  <div id="bg-effects"></div> <!-- Dynamic background effects container -->
+
+  <section class="main-box">
+    <div class="photo-frame">
+      <img src="bond.jpg" alt="Bond photo" />
+    </div>
+
+    <div class="quote-box">
+      <p>Some people make life beautiful just by being in it — you're one of them. 💫</p>
+      <p>It’s been two years since I saw you, but it never feels like distance.</p>
+      <p>You’re the one who asks “Enna saptiya?” every day — the one I share everything with. 💞</p>
+      <p>No matter how far we are, you’ll always be my bond, my forever comfort. 💞</p>
+      <p>💖 Happy Birthday, my bond — you’re truly special to me.</p>
+    </div>
+
+    <button class="youtube-button" id="playBtn">💞 Play Our Song 💞</button>
+
+    <audio id="song" preload="none">
+      <source src="Uyir Endru Unnai Naane Oru Pothum Solla Maaten song black screen lyrics@ajreels1.mp3" type="audio/mpeg">
+      Your browser does not support the audio element.
+    </audio>
+  </section>
+</main>
+
+
+  <script>
+
+    const bgCircles = document.getElementById('bg-circles');
+
+function createBackgroundCircles(count) {
+  for (let i = 0; i < count; i++) {
+    const circle = document.createElement('div');
+    circle.className = 'bg-circle';
+    const size = 8 + Math.random() * 20; // small sizes
+    circle.style.width = circle.style.height = size + 'px';
+    circle.style.background = `hsl(${Math.random()*360}, 80%, 65%)`; // random pastel colors
+    circle.style.left = Math.random() * 100 + 'vw';
+    circle.style.top = Math.random() * 100 + 'vh';
+    circle.style.animationDuration = (3 + Math.random() * 6) + 's';
+    circle.style.animationDelay = Math.random() * 3 + 's';
+    bgCircles.appendChild(circle);
+  }
+}
+
+// Generate 40 small floating color circles
+createBackgroundCircles(40);
+
+
+    // Confetti
+    for (let i = 0; i < 25; i++) {
+      const node = document.createElement('div');
+      node.className = 'confetti';
+      node.style.left = Math.random() * 100 + 'vw';
+      node.style.top = Math.random() * -20 + 'vh';
+      node.style.width = node.style.height = (5 + Math.random() * 8) + 'px';
+      node.style.background = `hsl(${Math.random()*360},80%,60%)`;
+      node.style.animationDuration = (3 + Math.random() * 3) + 's';
+      document.body.appendChild(node);
+    }
+
+    // Sparkles
+    for (let i = 0; i < 10; i++) {
+      const sp = document.createElement('div');
+      sp.className = 'sparkle';
+      sp.style.left = Math.random() * 95 + 'vw';
+      sp.style.top = Math.random() * 85 + 'vh';
+      sp.innerText = '✨';
+      document.body.appendChild(sp);
+    }
+
+    // Popup
+    const popup = document.getElementById('popup');
+    const main = document.getElementById('main');
+    setTimeout(() => {
+      popup.classList.add('hidden');
+      setTimeout(() => main.classList.add('visible'), 300);
+    }, 3000);
+
+    // Play button
+    const playBtn = document.getElementById('playBtn');
+    const audio = document.getElementById('song');
+    playBtn.addEventListener('click', async () => {
+      if (audio.paused) {
+        try {
+          await audio.play();
+          playBtn.textContent = '⏸ Pause Song';
+        } catch (err) {
+          console.warn('Playback failed:', err);
+        }
+      } else {
+        audio.pause();
+        playBtn.textContent = '💞 Play Our Song 💞';
+      }
+    });
+    audio.addEventListener('ended', () => {
+      playBtn.textContent = '💞 Play Our Song 💞';
+    });
+
+    const bgEffects = document.getElementById('bg-effects');
+
+function createFloatingShapes(count) {
+  for (let i = 0; i < count; i++) {
+    const shape = document.createElement('div');
+    shape.className = 'floating-shape';
+    const size = 30 + Math.random() * 80; // size in px
+    shape.style.width = shape.style.height = size + 'px';
+    shape.style.background = `radial-gradient(circle, hsla(${Math.random()*360}, 70%, 60%, 0.6), transparent)`;
+    shape.style.left = Math.random() * 100 + 'vw';
+    shape.style.top = Math.random() * 100 + 'vh';
+    shape.style.animationDuration = (5 + Math.random() * 10) + 's';
+    shape.style.animationDelay = Math.random() * 5 + 's';
+    bgEffects.appendChild(shape);
+  }
+}
+
+// Generate 20 floating gradient shapes
+createFloatingShapes(20);
+
+  </script>
+</body>
+</html>
